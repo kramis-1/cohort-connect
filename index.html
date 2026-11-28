@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Cohort Connect — LinkedIn Directory</title>
-  <meta name="description" content="Join our cohort LinkedIn directory, connect with fellow members, and track your connections in one place." />
-  <meta property="og:title" content="Cohort Connect — LinkedIn Directory" />
-  <meta property="og:description" content="Add your LinkedIn profile to unlock the live cohort directory and connect with everyone." />
+  <title>Cohort Connect — GenAI IITB LinkedIn Directory</title>
+  <meta name="description" content="Connect with all cohort members on LinkedIn, fix or add your LinkedIn link, and track your connections in one place." />
+  <meta property="og:title" content="Cohort Connect — GenAI IITB LinkedIn Directory" />
+  <meta property="og:description" content="Find your cohort mates, add or update your LinkedIn profile, and track who you've connected with." />
   <meta property="og:type" content="website" />
   <meta name="theme-color" content="#0a66c2" />
 
@@ -30,6 +30,7 @@
       --whatsapp-hover: #15803d;
       --danger: #dc2626;
       --danger-soft: #fef2f2;
+      --warning: #b45309;
       --warning-soft: #fffbeb;
       --warning-border: #fde68a;
       --warning-text: #92400e;
@@ -67,9 +68,9 @@
 
     /* Layout Container */
     .app-shell {
-      max-width: 680px;
+      max-width: 700px;
       margin: 0 auto;
-      padding: 16px 14px 48px;
+      padding: 16px 14px 56px;
     }
 
     /* Top Brand Bar */
@@ -124,10 +125,10 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
+      gap: 6px;
       border: 1px solid transparent;
       border-radius: var(--radius-sm);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 600;
       padding: 10px 14px;
       cursor: pointer;
@@ -164,6 +165,17 @@
     .btn-secondary:hover:not(:disabled) {
       background: var(--surface-subtle);
       border-color: var(--border-strong);
+    }
+
+    .btn-warning-outline {
+      background: var(--warning-soft);
+      color: var(--warning-text);
+      border-color: var(--warning-border);
+    }
+
+    .btn-warning-outline:hover:not(:disabled) {
+      background: #fef3c7;
+      border-color: #fcd34d;
     }
 
     .btn-whatsapp {
@@ -204,9 +216,18 @@
     }
 
     .btn-icon {
-      width: 38px;
-      height: 38px;
+      width: 36px;
+      height: 36px;
       padding: 0;
+      flex-shrink: 0;
+    }
+
+    .btn-icon-sm {
+      width: 33px;
+      height: 33px;
+      padding: 0;
+      border-radius: 9px;
+      flex-shrink: 0;
     }
 
     .btn-block {
@@ -242,16 +263,125 @@
     }
 
     .gate-title {
-      font-size: 1.45rem;
+      font-size: 1.4rem;
       font-weight: 800;
       letter-spacing: -0.025em;
       margin-bottom: 6px;
     }
 
     .gate-subtitle {
-      font-size: 0.93rem;
+      font-size: 0.92rem;
       color: var(--text-secondary);
-      margin-bottom: 20px;
+      margin-bottom: 18px;
+    }
+
+    /* Roster Quick-Pick Box on Gate */
+    .roster-picker {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 13px;
+      margin-bottom: 18px;
+      position: relative;
+    }
+
+    .roster-picker-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .roster-results {
+      margin-top: 8px;
+      max-height: 210px;
+      overflow-y: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      box-shadow: var(--shadow-md);
+    }
+
+    .roster-option {
+      width: 100%;
+      border: none;
+      background: transparent;
+      text-align: left;
+      padding: 10px 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid #f1f5f9;
+      transition: background 0.12s ease;
+    }
+
+    .roster-option:last-child {
+      border-bottom: none;
+    }
+
+    .roster-option:hover {
+      background: var(--primary-soft);
+    }
+
+    .roster-opt-name {
+      font-size: 0.9rem;
+      font-weight: 650;
+      color: var(--text);
+    }
+
+    .roster-opt-meta {
+      font-size: 0.77rem;
+      color: var(--text-muted);
+    }
+
+    .roster-opt-pill {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .pill-ok {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .pill-missing {
+      background: var(--warning-soft);
+      color: var(--warning-text);
+      border: 1px solid var(--warning-border);
+    }
+
+    .selected-chip {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      background: var(--primary-soft);
+      color: #1e40af;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .selected-chip button {
+      border: none;
+      background: transparent;
+      color: #1e40af;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.78rem;
+      text-decoration: underline;
     }
 
     /* Form Controls */
@@ -277,10 +407,10 @@
 
     .form-input {
       width: 100%;
-      padding: 12px 14px;
+      padding: 11px 13px;
       border: 1.5px solid var(--border);
       border-radius: var(--radius-sm);
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       color: var(--text);
       background: var(--surface);
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
@@ -292,6 +422,11 @@
       box-shadow: 0 0 0 3px rgba(10, 102, 194, 0.14);
     }
 
+    .form-input[readonly] {
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+    }
+
     .form-input.input-error {
       border-color: var(--danger);
     }
@@ -300,6 +435,11 @@
       font-size: 0.78rem;
       color: var(--text-muted);
       margin-top: 5px;
+    }
+
+    .form-hint.warn {
+      color: var(--warning-text);
+      font-weight: 550;
     }
 
     .form-error {
@@ -320,7 +460,7 @@
     .alert {
       border-radius: var(--radius-md);
       padding: 12px 14px;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       margin-bottom: 14px;
       display: flex;
       align-items: flex-start;
@@ -387,7 +527,7 @@
     }
 
     .progress-label {
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 650;
       color: var(--text);
     }
@@ -495,7 +635,8 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      flex-wrap: wrap;
+      overflow-x: auto;
+      padding-bottom: 2px;
     }
 
     .segmented {
@@ -504,20 +645,22 @@
       padding: 3px;
       border-radius: 11px;
       gap: 3px;
+      flex-shrink: 0;
     }
 
     .seg-btn {
       border: none;
       background: transparent;
       color: var(--text-secondary);
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 650;
-      padding: 7px 12px;
+      padding: 7px 11px;
       border-radius: 8px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
+      white-space: nowrap;
       transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
     }
 
@@ -528,7 +671,7 @@
     }
 
     .seg-count {
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 700;
       padding: 1px 6px;
       border-radius: 999px;
@@ -566,6 +709,12 @@
       border-color: #bfdbfe;
     }
 
+    .member-card.is-missing {
+      border-style: dashed;
+      border-color: #fcd34d;
+      background: #fffdf7;
+    }
+
     .member-main {
       display: flex;
       align-items: center;
@@ -581,7 +730,7 @@
       display: grid;
       place-items: center;
       font-weight: 750;
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       color: #fff;
       flex-shrink: 0;
       letter-spacing: 0.02em;
@@ -600,7 +749,7 @@
     }
 
     .member-name {
-      font-size: 0.97rem;
+      font-size: 0.96rem;
       font-weight: 700;
       color: var(--text);
       text-decoration: none;
@@ -610,13 +759,13 @@
       max-width: 100%;
     }
 
-    .member-name:hover {
+    a.member-name:hover {
       color: var(--primary);
       text-decoration: underline;
     }
 
     .you-pill {
-      font-size: 0.7rem;
+      font-size: 0.69rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
@@ -627,8 +776,19 @@
       flex-shrink: 0;
     }
 
+    .missing-pill {
+      font-size: 0.69rem;
+      font-weight: 700;
+      color: var(--warning-text);
+      background: var(--warning-soft);
+      border: 1px solid var(--warning-border);
+      padding: 1px 7px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
     .member-role {
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       color: var(--text-secondary);
       margin-top: 2px;
       display: -webkit-box;
@@ -637,13 +797,18 @@
       overflow: hidden;
     }
 
-    .member-handle {
-      font-size: 0.75rem;
+    .member-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 3px;
+      font-size: 0.76rem;
       color: var(--text-muted);
-      margin-top: 2px;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
+    }
+
+    .meta-dot {
+      opacity: 0.55;
     }
 
     .member-actions {
@@ -653,8 +818,7 @@
       flex-shrink: 0;
     }
 
-    /* Mobile stacking for member cards on narrow screens */
-    @media (max-width: 480px) {
+    @media (max-width: 500px) {
       .member-card {
         flex-direction: column;
         align-items: stretch;
@@ -664,7 +828,7 @@
         width: 100%;
       }
 
-      .member-actions .btn {
+      .member-actions .btn:not(.btn-icon-sm) {
         flex: 1;
       }
 
@@ -738,12 +902,18 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
     }
 
     .modal-title {
-      font-size: 1.12rem;
+      font-size: 1.1rem;
       font-weight: 750;
+    }
+
+    .modal-subtitle {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
     }
 
     .modal-close {
@@ -834,7 +1004,7 @@
         </div>
         <div class="brand-text">
           <h1>Cohort Connect</h1>
-          <p>Shared LinkedIn Directory</p>
+          <p>GenAI IITB Cohort Directory</p>
         </div>
       </div>
 
@@ -848,7 +1018,7 @@
           </svg>
         </button>
         <button id="editProfileBtn" class="btn btn-secondary btn-sm" type="button">
-          Edit Profile
+          Edit My Profile
         </button>
       </div>
     </header>
@@ -856,7 +1026,7 @@
     <!-- Global Status / Error Banner -->
     <div id="statusBanner" class="alert alert-warning hidden" role="alert"></div>
 
-    <!-- Registration Gate View -->
+    <!-- Registration / Claim Profile Gate View -->
     <main id="gateView">
       <section class="card gate-card">
         <div class="gate-badge">
@@ -866,10 +1036,29 @@
           <span id="gateCountBadge">Cohort LinkedIn Directory</span>
         </div>
 
-        <h2 class="gate-title">Join the cohort directory</h2>
+        <h2 class="gate-title">Sign in to the cohort directory</h2>
         <p class="gate-subtitle">
-          Add your LinkedIn profile once to unlock everyone's profiles and easily track who you've connected with.
+          Select your name below to verify or add your LinkedIn link and unlock all cohort profiles.
         </p>
+
+        <!-- Roster Quick-Pick -->
+        <div class="roster-picker">
+          <div class="roster-picker-label">
+            <span>Quick Find: Search Your Name</span>
+          </div>
+          <input
+            id="rosterSearchInput"
+            class="form-input"
+            type="search"
+            placeholder="Type your name or city (e.g., Ashutosh, Mumbai)..."
+            autocomplete="off"
+          />
+          <div id="rosterResults" class="roster-results hidden"></div>
+          <div id="selectedRosterChip" class="selected-chip hidden">
+            <span id="selectedRosterText"></span>
+            <button id="clearRosterSelectionBtn" type="button">Change</button>
+          </div>
+        </div>
 
         <form id="registerForm" novalidate>
           <div class="form-group">
@@ -895,7 +1084,9 @@
               autocomplete="url"
               required
             />
-            <p class="form-hint">We'll add https:// automatically. Already registered? Enter your LinkedIn URL to sign back in.</p>
+            <p id="regLinkedinHint" class="form-hint">
+              We'll add https:// automatically. If your link on file is wrong or missing, update it here.
+            </p>
           </div>
 
           <div class="form-group">
@@ -907,7 +1098,7 @@
               id="regRole"
               class="form-input"
               type="text"
-              placeholder="e.g., Product Manager @ Acme"
+              placeholder="e.g., Lead Software Engineer @ Acme"
               maxlength="120"
             />
           </div>
@@ -920,7 +1111,7 @@
         </form>
 
         <p class="gate-footer-note">
-          Your connection checklist is saved privately on this device.
+          Your connection checklist is private and saved per account on this device.
         </p>
       </section>
     </main>
@@ -934,7 +1125,7 @@
             <div class="welcome-greeting">Signed in as</div>
             <div id="currentUserName" class="welcome-name">—</div>
           </div>
-          <span id="totalMembersPill" class="you-pill">0 members</span>
+          <span id="totalMembersPill" class="you-pill">0 learners</span>
         </div>
 
         <div class="progress-header">
@@ -975,7 +1166,7 @@
             id="searchInput"
             class="search-input"
             type="search"
-            placeholder="Search by name or role..."
+            placeholder="Search by name, city, or role..."
             aria-label="Search cohort members"
           />
           <button id="searchClearBtn" class="search-clear hidden" type="button" aria-label="Clear search">
@@ -989,10 +1180,13 @@
         <div class="filter-row">
           <div class="segmented" role="tablist" aria-label="Filter members">
             <button id="filterAllBtn" class="seg-btn active" type="button" role="tab" aria-selected="true">
-              All Members <span id="countAll" class="seg-count">0</span>
+              All <span id="countAll" class="seg-count">0</span>
             </button>
             <button id="filterPendingBtn" class="seg-btn" type="button" role="tab" aria-selected="false">
-              Not Yet Connected <span id="countPending" class="seg-count">0</span>
+              Not Connected <span id="countPending" class="seg-count">0</span>
+            </button>
+            <button id="filterMissingBtn" class="seg-btn" type="button" role="tab" aria-selected="false">
+              Missing LinkedIn <span id="countMissing" class="seg-count">0</span>
             </button>
           </div>
         </div>
@@ -1003,7 +1197,7 @@
     </main>
   </div>
 
-  <!-- Edit Profile Modal -->
+  <!-- Edit / Add LinkedIn Modal (works for own profile AND fixing/adding any member's LinkedIn link) -->
   <div id="editModalBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
     <div class="modal">
       <div class="modal-header">
@@ -1016,6 +1210,8 @@
         </button>
       </div>
 
+      <p id="editModalSubtitle" class="modal-subtitle hidden"></p>
+
       <form id="editForm" novalidate>
         <div class="form-group">
           <label class="form-label" for="editName">Full Name</label>
@@ -1024,7 +1220,8 @@
 
         <div class="form-group">
           <label class="form-label" for="editLinkedin">LinkedIn Profile URL</label>
-          <input id="editLinkedin" class="form-input" type="url" inputmode="url" required />
+          <input id="editLinkedin" class="form-input" type="url" inputmode="url" placeholder="linkedin.com/in/username" required />
+          <p class="form-hint">Paste the correct LinkedIn profile link (https:// is added automatically).</p>
         </div>
 
         <div class="form-group">
@@ -1053,6 +1250,9 @@
     <div id="toast" class="toast"></div>
   </div>
 
+  <!-- Pre-populated 148-learner Cohort Roster -->
+  <script src="./learners.js"></script>
+
   <script>
     (() => {
       "use strict";
@@ -1061,8 +1261,9 @@
 
       const STORAGE_KEYS = {
         USER: "cohort_connect_user_v1",
-        CONNECTED: "cohort_connect_connected_v1",
-        MEMBERS_CACHE: "cohort_connect_members_cache_v1"
+        CONNECTED_LEGACY: "cohort_connect_connected_v1",
+        CONNECTED_PREFIX: "cohort_connect_connected_v2:",
+        LIVE_CACHE: "cohort_connect_live_cache_v2"
       };
 
       const AVATAR_COLORS = [
@@ -1070,15 +1271,21 @@
         "#059669", "#d97706", "#dc2626", "#db2777", "#4f46e5"
       ];
 
+      const BASE_ROSTER = Array.isArray(window.COHORT_ROSTER) ? window.COHORT_ROSTER : [];
+
       // App State
       const state = {
-        currentUser: null,        // { name, linkedin, role }
-        members: [],              // [{ name, linkedin, role }]
-        connected: new Set(),     // normalized LinkedIn keys
-        filter: "all",            // "all" | "pending"
+        currentUser: null,        // { id, name, linkedin, role, city, exp, key, rosterName }
+        liveMembers: [],          // raw normalized rows from SCRIPT_URL
+        members: [],              // merged roster + live overrides
+        connected: new Set(),     // member.id or normalized LinkedIn key (scoped per currentUser)
+        filter: "all",            // "all" | "pending" | "missing"
         search: "",
         loading: false,
-        syncError: null
+        syncError: null,
+        selectedGateMember: null, // roster member selected on the gate
+        editingMember: null,      // member object currently being edited in modal
+        editingIsSelf: true
       };
 
       // DOM References
@@ -1089,9 +1296,16 @@
         statusBanner: document.getElementById("statusBanner"),
         gateCountBadge: document.getElementById("gateCountBadge"),
 
+        rosterSearchInput: document.getElementById("rosterSearchInput"),
+        rosterResults: document.getElementById("rosterResults"),
+        selectedRosterChip: document.getElementById("selectedRosterChip"),
+        selectedRosterText: document.getElementById("selectedRosterText"),
+        clearRosterSelectionBtn: document.getElementById("clearRosterSelectionBtn"),
+
         registerForm: document.getElementById("registerForm"),
         regName: document.getElementById("regName"),
         regLinkedin: document.getElementById("regLinkedin"),
+        regLinkedinHint: document.getElementById("regLinkedinHint"),
         regRole: document.getElementById("regRole"),
         regError: document.getElementById("regError"),
         regSubmitBtn: document.getElementById("regSubmitBtn"),
@@ -1113,11 +1327,15 @@
         searchClearBtn: document.getElementById("searchClearBtn"),
         filterAllBtn: document.getElementById("filterAllBtn"),
         filterPendingBtn: document.getElementById("filterPendingBtn"),
+        filterMissingBtn: document.getElementById("filterMissingBtn"),
         countAll: document.getElementById("countAll"),
         countPending: document.getElementById("countPending"),
+        countMissing: document.getElementById("countMissing"),
         memberList: document.getElementById("memberList"),
 
         editModalBackdrop: document.getElementById("editModalBackdrop"),
+        editModalTitle: document.getElementById("editModalTitle"),
+        editModalSubtitle: document.getElementById("editModalSubtitle"),
         editForm: document.getElementById("editForm"),
         editName: document.getElementById("editName"),
         editLinkedin: document.getElementById("editLinkedin"),
@@ -1131,7 +1349,7 @@
         toast: document.getElementById("toast")
       };
 
-      // ---------- URL & Member Utilities ----------
+      // ---------- Normalization & Matching Utilities ----------
 
       function formatLinkedinUrl(raw) {
         let value = (raw || "").trim();
@@ -1145,7 +1363,7 @@
       function validateLinkedinUrl(raw) {
         const formatted = formatLinkedinUrl(raw);
         if (!formatted) {
-          return { valid: false, error: "Please enter your LinkedIn profile URL." };
+          return { valid: false, error: "Please enter a LinkedIn profile URL." };
         }
         try {
           const parsed = new URL(formatted);
@@ -1154,9 +1372,8 @@
             return { valid: false, error: "URL must be a valid linkedin.com profile link." };
           }
           if (!parsed.pathname || parsed.pathname === "/") {
-            return { valid: false, error: "Please include your profile path (e.g., linkedin.com/in/your-name)." };
+            return { valid: false, error: "Please include the profile path (e.g., linkedin.com/in/your-name)." };
           }
-          // Clean query/hash clutter while preserving canonical https URL
           const cleanPath = parsed.pathname.replace(/\/+$/, "");
           return { valid: true, url: `https://${parsed.hostname.toLowerCase()}${cleanPath}` };
         } catch {
@@ -1166,6 +1383,7 @@
 
       function normalizeLinkedinKey(raw) {
         const formatted = formatLinkedinUrl(raw);
+        if (!formatted) return "";
         try {
           const parsed = new URL(formatted);
           const host = parsed.hostname.toLowerCase().replace(/^(www\.|[a-z]{2}\.)/, "");
@@ -1176,22 +1394,25 @@
         }
       }
 
-      function getLinkedinDisplayHandle(url) {
-        try {
-          const parsed = new URL(formatLinkedinUrl(url));
-          const path = parsed.pathname.replace(/\/+$/, "");
-          return `linkedin.com${path}`;
-        } catch {
-          return url || "";
-        }
+      function normalizeName(name) {
+        return String(name || "")
+          .trim()
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, " ")
+          .trim();
       }
 
-      function normalizeMemberRecord(item) {
+      function getFirstLastKey(name) {
+        const tokens = normalizeName(name).split(" ").filter(Boolean);
+        if (tokens.length < 2) return "";
+        return `${tokens[0]} ${tokens[tokens.length - 1]}`;
+      }
+
+      function normalizeLiveRecord(item) {
         if (!item || typeof item !== "object") return null;
         const name = String(item.name ?? item.Name ?? item.fullName ?? item["Full Name"] ?? "").trim();
         const rawLinkedin = String(item.linkedin ?? item.LinkedIn ?? item.linkedinUrl ?? item["LinkedIn URL"] ?? item.url ?? "").trim();
         const role = String(item.role ?? item.Role ?? item.headline ?? item.Headline ?? item["Role / Headline"] ?? "").trim();
-
         if (!name && !rawLinkedin) return null;
         const linkedin = formatLinkedinUrl(rawLinkedin);
         return {
@@ -1202,15 +1423,112 @@
         };
       }
 
-      function deduplicateMembers(list) {
-        const map = new Map();
-        for (const raw of list) {
-          const member = normalizeMemberRecord(raw);
-          if (!member || !member.key) continue;
-          // Keep the latest entry if backend returns duplicates
-          map.set(member.key, member);
+      /**
+       * Merges the pre-populated 148-learner roster with live updates/overrides from SCRIPT_URL.
+       * Ensures zero duplicates when a learner fixes an incorrect LinkedIn link, fills in a missing link,
+       * or omits a middle name when registering.
+       */
+      function buildMergedMembers(liveList) {
+        const merged = BASE_ROSTER.map((r, idx) => {
+          const linkedin = formatLinkedinUrl(r.linkedin || "");
+          return {
+            id: r.id || `roster-${idx + 1}`,
+            rosterName: r.name,
+            name: r.name,
+            linkedin,
+            originalLinkedin: linkedin,
+            key: normalizeLinkedinKey(linkedin),
+            role: "",
+            city: r.city || "",
+            exp: r.exp || "",
+            fromRoster: true,
+            verified: false
+          };
+        });
+
+        // Build lookup counts for safe exact-name and first+last matching
+        const exactNameCount = new Map();
+        const firstLastCount = new Map();
+        for (const m of merged) {
+          const en = normalizeName(m.rosterName);
+          if (en) exactNameCount.set(en, (exactNameCount.get(en) || 0) + 1);
+          const fl = getFirstLastKey(m.rosterName);
+          if (fl) firstLastCount.set(fl, (firstLastCount.get(fl) || 0) + 1);
         }
-        return Array.from(map.values());
+
+        const extraByKey = new Map();
+
+        for (const raw of liveList) {
+          const live = normalizeLiveRecord(raw);
+          if (!live) continue;
+
+          // 1. Match by normalized LinkedIn URL (checks both current & original roster URL)
+          let match = live.key
+            ? merged.find((m) => (m.key && m.key === live.key) || (m.originalLinkedin && normalizeLinkedinKey(m.originalLinkedin) === live.key))
+            : null;
+
+          // 2. Match by unique exact normalized name (handles fixing incorrect or missing LinkedIn URLs!)
+          if (!match) {
+            const en = normalizeName(live.name);
+            if (en && exactNameCount.get(en) === 1) {
+              match = merged.find((m) => normalizeName(m.rosterName) === en);
+            }
+          }
+
+          // 3. Match by unique first+last name tokens (handles omitted middle names like "Zohra Jumboo" -> "Zohra Mohammed Jumboo")
+          if (!match) {
+            const fl = getFirstLastKey(live.name);
+            if (fl && firstLastCount.get(fl) === 1) {
+              match = merged.find((m) => getFirstLastKey(m.rosterName) === fl);
+            }
+          }
+
+          if (match) {
+            if (live.name) match.name = live.name;
+            if (live.linkedin) {
+              match.linkedin = live.linkedin;
+              match.key = live.key;
+            }
+            if (live.role) match.role = live.role;
+            match.verified = true;
+          } else {
+            const extraKey = live.key || `name:${normalizeName(live.name)}`;
+            extraByKey.set(extraKey, {
+              id: `live-${extraKey}`,
+              rosterName: live.name,
+              name: live.name,
+              linkedin: live.linkedin,
+              originalLinkedin: live.linkedin,
+              key: live.key,
+              role: live.role,
+              city: "",
+              exp: "",
+              fromRoster: false,
+              verified: true
+            });
+          }
+        }
+
+        return [...merged, ...Array.from(extraByKey.values())];
+      }
+
+      function findMatchingMember(list, candidate) {
+        if (!candidate) return null;
+        if (candidate.id) {
+          const byId = list.find((m) => m.id === candidate.id);
+          if (byId) return byId;
+        }
+        const cKey = candidate.key || normalizeLinkedinKey(candidate.linkedin);
+        if (cKey) {
+          const byKey = list.find((m) => m.key && m.key === cKey);
+          if (byKey) return byKey;
+        }
+        const cName = normalizeName(candidate.rosterName || candidate.name);
+        if (cName) {
+          const byName = list.find((m) => normalizeName(m.name) === cName || normalizeName(m.rosterName) === cName);
+          if (byName) return byName;
+        }
+        return null;
       }
 
       function getInitials(name) {
@@ -1239,38 +1557,111 @@
           .replace(/'/g, "&#39;");
       }
 
-      // ---------- Storage Helpers ----------
+      function formatMemberMeta(member) {
+        const parts = [];
+        if (member.city) parts.push(member.city);
+        if (member.exp) {
+          const num = String(member.exp).trim();
+          parts.push(/^\d+(\.\d+)?$/.test(num) ? `${num} yrs exp` : num);
+        }
+        return parts;
+      }
+
+      // ---------- Per-User Scoped Storage ----------
+
+      function getUserScopeId(user) {
+        if (!user) return "";
+        return user.id || user.key || normalizeLinkedinKey(user.linkedin) || normalizeName(user.name);
+      }
+
+      function loadConnectedForCurrentUser() {
+        state.connected = new Set();
+        const scopeId = getUserScopeId(state.currentUser);
+        if (!scopeId) return;
+
+        try {
+          const scopedKey = STORAGE_KEYS.CONNECTED_PREFIX + scopeId;
+          const raw = localStorage.getItem(scopedKey);
+          if (raw) {
+            const arr = JSON.parse(raw);
+            if (Array.isArray(arr)) {
+              state.connected = new Set(arr.filter(Boolean));
+              return;
+            }
+          }
+          // One-time seamless migration from v1 global key for returning users
+          const legacyRaw = localStorage.getItem(STORAGE_KEYS.CONNECTED_LEGACY);
+          if (legacyRaw) {
+            const arr = JSON.parse(legacyRaw);
+            if (Array.isArray(arr) && arr.length > 0) {
+              state.connected = new Set(arr.map(normalizeLinkedinKey).filter(Boolean));
+              persistConnected();
+              localStorage.removeItem(STORAGE_KEYS.CONNECTED_LEGACY);
+            }
+          }
+        } catch { /* ignore */ }
+      }
+
+      function persistConnected() {
+        const scopeId = getUserScopeId(state.currentUser);
+        if (!scopeId) return;
+        try {
+          localStorage.setItem(
+            STORAGE_KEYS.CONNECTED_PREFIX + scopeId,
+            JSON.stringify(Array.from(state.connected))
+          );
+        } catch { /* ignore */ }
+      }
+
+      function isMemberConnected(member) {
+        if (!member) return false;
+        return state.connected.has(member.id) || (member.key && state.connected.has(member.key));
+      }
+
+      function setMemberConnected(member, connected) {
+        if (!member) return;
+        if (connected) {
+          state.connected.add(member.id);
+          if (member.key) state.connected.add(member.key);
+        } else {
+          state.connected.delete(member.id);
+          if (member.key) state.connected.delete(member.key);
+        }
+        persistConnected();
+      }
 
       function loadLocalState() {
+        try {
+          const cachedLive = localStorage.getItem(STORAGE_KEYS.LIVE_CACHE);
+          if (cachedLive) {
+            const arr = JSON.parse(cachedLive);
+            if (Array.isArray(arr)) state.liveMembers = arr;
+          }
+        } catch { /* ignore */ }
+
+        state.members = buildMergedMembers(state.liveMembers);
+
         try {
           const savedUser = localStorage.getItem(STORAGE_KEYS.USER);
           if (savedUser) {
             const parsed = JSON.parse(savedUser);
-            if (parsed && parsed.name && parsed.linkedin) {
-              state.currentUser = normalizeMemberRecord(parsed);
+            if (parsed && (parsed.name || parsed.linkedin)) {
+              const matched = findMatchingMember(state.members, parsed);
+              state.currentUser = matched || {
+                id: parsed.id || `live-${normalizeLinkedinKey(parsed.linkedin)}`,
+                rosterName: parsed.rosterName || parsed.name,
+                name: parsed.name,
+                linkedin: formatLinkedinUrl(parsed.linkedin),
+                key: normalizeLinkedinKey(parsed.linkedin),
+                role: parsed.role || "",
+                city: parsed.city || "",
+                exp: parsed.exp || ""
+              };
             }
           }
-        } catch { /* ignore storage errors */ }
+        } catch { /* ignore */ }
 
-        try {
-          const savedConnected = localStorage.getItem(STORAGE_KEYS.CONNECTED);
-          if (savedConnected) {
-            const arr = JSON.parse(savedConnected);
-            if (Array.isArray(arr)) {
-              state.connected = new Set(arr.map(normalizeLinkedinKey).filter(Boolean));
-            }
-          }
-        } catch { /* ignore storage errors */ }
-
-        try {
-          const cachedMembers = localStorage.getItem(STORAGE_KEYS.MEMBERS_CACHE);
-          if (cachedMembers) {
-            const arr = JSON.parse(cachedMembers);
-            if (Array.isArray(arr)) {
-              state.members = deduplicateMembers(arr);
-            }
-          }
-        } catch { /* ignore storage errors */ }
+        loadConnectedForCurrentUser();
       }
 
       function persistUser() {
@@ -1283,15 +1674,9 @@
         } catch { /* ignore */ }
       }
 
-      function persistConnected() {
+      function persistLiveCache() {
         try {
-          localStorage.setItem(STORAGE_KEYS.CONNECTED, JSON.stringify(Array.from(state.connected)));
-        } catch { /* ignore */ }
-      }
-
-      function persistMembersCache() {
-        try {
-          localStorage.setItem(STORAGE_KEYS.MEMBERS_CACHE, JSON.stringify(state.members));
+          localStorage.setItem(STORAGE_KEYS.LIVE_CACHE, JSON.stringify(state.liveMembers));
         } catch { /* ignore */ }
       }
 
@@ -1301,7 +1686,7 @@
         if (Array.isArray(payload)) return payload;
         if (payload && Array.isArray(payload.members)) return payload.members;
         if (payload && Array.isArray(payload.data)) return payload.data;
-        if (payload && payload.result && Array.isArray(payload.result)) return payload.result;
+        if (payload && Array.isArray(payload.result)) return payload.result;
         return null;
       }
 
@@ -1310,9 +1695,6 @@
         state.syncError = null;
         if (!silent) {
           els.refreshIcon.classList.add("spin");
-          if (state.currentUser && state.members.length === 0) {
-            renderSkeletons();
-          }
         }
 
         try {
@@ -1327,7 +1709,7 @@
             json = JSON.parse(text);
           } catch {
             if (/accounts\.google\.com|ServiceLogin/i.test(text) || /<html/i.test(text)) {
-              throw new Error("Directory endpoint requires public access. Ask the admin to deploy the Apps Script Web App with access set to 'Anyone'.");
+              throw new Error("Directory endpoint requires public access. Ask the admin to deploy Apps Script with access set to 'Anyone'.");
             }
             throw new Error("Received an unexpected response from the directory server.");
           }
@@ -1341,21 +1723,22 @@
             throw new Error("Directory response format was not recognized.");
           }
 
-          state.members = deduplicateMembers(rawList);
-          persistMembersCache();
+          state.liveMembers = rawList.map(normalizeLiveRecord).filter(Boolean);
+          persistLiveCache();
+          state.members = buildMergedMembers(state.liveMembers);
 
-          // Sync currentUser info from server if present
           if (state.currentUser) {
-            const match = state.members.find((m) => m.key === state.currentUser.key);
-            if (match) {
-              state.currentUser = match;
+            const matched = findMatchingMember(state.members, state.currentUser);
+            if (matched) {
+              state.currentUser = matched;
               persistUser();
+              loadConnectedForCurrentUser();
             }
           }
 
           hideBanner();
         } catch (err) {
-          state.syncError = err && err.message ? err.message : "Unable to load the live directory right now.";
+          state.syncError = err && err.message ? err.message : "Showing pre-loaded cohort roster (live sync temporarily unavailable).";
           showBanner(state.syncError, "warning");
         } finally {
           state.loading = false;
@@ -1368,7 +1751,7 @@
         const payload = {
           name,
           linkedin,
-          role,
+          role: role || "",
           action: "register"
         };
         if (previousLinkedin && normalizeLinkedinKey(previousLinkedin) !== normalizeLinkedinKey(linkedin)) {
@@ -1390,7 +1773,7 @@
           json = JSON.parse(text);
         } catch {
           if (/accounts\.google\.com|ServiceLogin/i.test(text) || /<html/i.test(text)) {
-            throw new Error("Cannot save profile: Apps Script Web App access must be set to 'Anyone'.");
+            throw new Error("Cannot save changes: Apps Script Web App access must be set to 'Anyone'.");
           }
           if (!response.ok) {
             throw new Error("Could not save profile to the directory.");
@@ -1426,22 +1809,102 @@
         els.statusBanner.classList.add("hidden");
       }
 
-      function renderSkeletons() {
-        els.memberList.innerHTML = `
-          <div class="skeleton-card"></div>
-          <div class="skeleton-card"></div>
-          <div class="skeleton-card"></div>
-        `;
+      // ---------- Gate Roster Picker ----------
+
+      function renderRosterSuggestions(query) {
+        const q = (query || "").trim().toLowerCase();
+        if (q.length < 1) {
+          els.rosterResults.classList.add("hidden");
+          els.rosterResults.innerHTML = "";
+          return;
+        }
+
+        const matches = state.members
+          .filter((m) =>
+            m.name.toLowerCase().includes(q) ||
+            (m.rosterName && m.rosterName.toLowerCase().includes(q)) ||
+            (m.city && m.city.toLowerCase().includes(q))
+          )
+          .slice(0, 12);
+
+        if (matches.length === 0) {
+          els.rosterResults.innerHTML = `
+            <div style="padding: 10px 12px; font-size: 0.84rem; color: var(--text-muted);">
+              Not found in roster — you can still enter your details below to join.
+            </div>
+          `;
+          els.rosterResults.classList.remove("hidden");
+          return;
+        }
+
+        els.rosterResults.innerHTML = matches.map((m) => {
+          const meta = formatMemberMeta(m).join(" · ");
+          const hasLink = Boolean(m.linkedin);
+          return `
+            <button type="button" class="roster-option" data-roster-id="${escapeHtml(m.id)}">
+              <div>
+                <div class="roster-opt-name">${escapeHtml(m.name)}</div>
+                ${meta ? `<div class="roster-opt-meta">${escapeHtml(meta)}</div>` : ""}
+              </div>
+              <span class="roster-opt-pill ${hasLink ? "pill-ok" : "pill-missing"}">
+                ${hasLink ? "LinkedIn on file" : "Add LinkedIn"}
+              </span>
+            </button>
+          `;
+        }).join("");
+
+        els.rosterResults.classList.remove("hidden");
       }
 
-      // ---------- Rendering ----------
+      function selectGateMember(member) {
+        state.selectedGateMember = member;
+        els.rosterResults.classList.add("hidden");
+        els.rosterSearchInput.value = "";
+
+        const meta = formatMemberMeta(member).join(" · ");
+        els.selectedRosterText.textContent = meta ? `${member.name} (${meta})` : member.name;
+        els.selectedRosterChip.classList.remove("hidden");
+
+        els.regName.value = member.name;
+        els.regLinkedin.value = member.linkedin || "";
+        els.regRole.value = member.role || "";
+        els.regError.classList.add("hidden");
+
+        if (!member.linkedin) {
+          els.regLinkedinHint.textContent = "Your LinkedIn link is currently missing — paste it above to add it for the cohort.";
+          els.regLinkedinHint.classList.add("warn");
+          els.regLinkedin.focus();
+        } else {
+          els.regLinkedinHint.textContent = "LinkedIn pre-filled from cohort list. If it's incorrect, edit it above before continuing.";
+          els.regLinkedinHint.classList.remove("warn");
+        }
+      }
+
+      function clearGateSelection() {
+        state.selectedGateMember = null;
+        els.selectedRosterChip.classList.add("hidden");
+        els.regName.value = "";
+        els.regLinkedin.value = "";
+        els.regRole.value = "";
+        els.regLinkedinHint.textContent = "We'll add https:// automatically. If your link on file is wrong or missing, update it here.";
+        els.regLinkedinHint.classList.remove("warn");
+        els.rosterSearchInput.focus();
+      }
+
+      // ---------- Main Render ----------
+
+      function isCurrentUser(member) {
+        if (!state.currentUser || !member) return false;
+        if (state.currentUser.id && member.id === state.currentUser.id) return true;
+        if (state.currentUser.key && member.key && state.currentUser.key === member.key) return true;
+        return false;
+      }
 
       function render() {
-        if (state.members.length > 0) {
-          els.gateCountBadge.textContent = `${state.members.length} ${state.members.length === 1 ? "member" : "members"} already joined`;
-        } else {
-          els.gateCountBadge.textContent = "Cohort LinkedIn Directory";
-        }
+        const totalCount = state.members.length;
+        const withLinkedinCount = state.members.filter((m) => Boolean(m.linkedin)).length;
+
+        els.gateCountBadge.textContent = `${totalCount} cohort learners · ${withLinkedinCount} LinkedIn links`;
 
         if (!state.currentUser) {
           els.gateView.classList.remove("hidden");
@@ -1454,74 +1917,71 @@
         els.directoryView.classList.remove("hidden");
         els.topbarActions.classList.remove("hidden");
 
-        // Ensure current user appears in displayed list even while syncing
-        const combinedMap = new Map();
-        for (const m of state.members) {
-          combinedMap.set(m.key, m);
-        }
-        if (!combinedMap.has(state.currentUser.key)) {
-          combinedMap.set(state.currentUser.key, state.currentUser);
-        }
-        const allMembers = Array.from(combinedMap.values());
-
-        // Sort: current user first, then alphabetical by name
-        allMembers.sort((a, b) => {
-          if (a.key === state.currentUser.key) return -1;
-          if (b.key === state.currentUser.key) return 1;
+        // Sort: self first, then members with LinkedIn (alphabetical), then missing LinkedIn (alphabetical)
+        const allMembers = [...state.members].sort((a, b) => {
+          const aSelf = isCurrentUser(a);
+          const bSelf = isCurrentUser(b);
+          if (aSelf && !bSelf) return -1;
+          if (!aSelf && bSelf) return 1;
+          const aHas = Boolean(a.linkedin);
+          const bHas = Boolean(b.linkedin);
+          if (aHas !== bHas) return aHas ? -1 : 1;
           return a.name.localeCompare(b.name, undefined, { sensitivity: "base" });
         });
 
-        // Progress metrics (exclude self so user can hit 100%)
-        const otherMembers = allMembers.filter((m) => m.key !== state.currentUser.key);
-        const connectedCount = otherMembers.filter((m) => state.connected.has(m.key)).length;
-        const totalOthers = otherMembers.length;
-        const pct = totalOthers > 0 ? Math.round((connectedCount / totalOthers) * 100) : 0;
+        const connectableOthers = allMembers.filter((m) => !isCurrentUser(m) && Boolean(m.linkedin));
+        const connectedCount = connectableOthers.filter((m) => isMemberConnected(m)).length;
+        const totalConnectable = connectableOthers.length;
+        const pct = totalConnectable > 0 ? Math.round((connectedCount / totalConnectable) * 100) : 0;
 
         els.currentUserName.textContent = state.currentUser.name;
-        els.totalMembersPill.textContent = `${allMembers.length} ${allMembers.length === 1 ? "member" : "members"}`;
-        els.progressText.textContent = `Connected with ${connectedCount} of ${totalOthers} ${totalOthers === 1 ? "member" : "members"}`;
+        els.totalMembersPill.textContent = `${allMembers.length} learners`;
+        els.progressText.textContent = `Connected with ${connectedCount} of ${totalConnectable} members`;
         els.progressPct.textContent = `${pct}%`;
         els.progressBar.setAttribute("aria-valuenow", String(pct));
         els.progressFill.style.width = `${pct}%`;
 
-        const isComplete = totalOthers > 0 && connectedCount === totalOthers;
+        const isComplete = totalConnectable > 0 && connectedCount === totalConnectable;
         els.progressPct.classList.toggle("complete", isComplete);
         els.progressFill.classList.toggle("complete", isComplete);
 
-        // Counts on filter tabs
-        const pendingMembers = otherMembers.filter((m) => !state.connected.has(m.key));
+        const pendingMembers = connectableOthers.filter((m) => !isMemberConnected(m));
+        const missingMembers = allMembers.filter((m) => !m.linkedin);
+
         els.countAll.textContent = String(allMembers.length);
         els.countPending.textContent = String(pendingMembers.length);
+        els.countMissing.textContent = String(missingMembers.length);
 
         els.filterAllBtn.classList.toggle("active", state.filter === "all");
         els.filterAllBtn.setAttribute("aria-selected", String(state.filter === "all"));
         els.filterPendingBtn.classList.toggle("active", state.filter === "pending");
         els.filterPendingBtn.setAttribute("aria-selected", String(state.filter === "pending"));
+        els.filterMissingBtn.classList.toggle("active", state.filter === "missing");
+        els.filterMissingBtn.setAttribute("aria-selected", String(state.filter === "missing"));
 
-        // Apply filter & search
+        let baseList = allMembers;
+        if (state.filter === "pending") baseList = pendingMembers;
+        else if (state.filter === "missing") baseList = missingMembers;
+
         const query = state.search.trim().toLowerCase();
-        const baseList = state.filter === "pending" ? pendingMembers : allMembers;
         const visibleMembers = query
           ? baseList.filter((m) =>
               m.name.toLowerCase().includes(query) ||
-              (m.role && m.role.toLowerCase().includes(query))
+              (m.rosterName && m.rosterName.toLowerCase().includes(query)) ||
+              (m.role && m.role.toLowerCase().includes(query)) ||
+              (m.city && m.city.toLowerCase().includes(query))
             )
           : baseList;
 
-        if (state.loading && allMembers.length <= 1) {
-          renderSkeletons();
-          return;
-        }
-
         if (visibleMembers.length === 0) {
-          let title = "No members found";
-          let desc = "Try adjusting your search or filter.";
-          if (state.filter === "pending" && !query && totalOthers > 0) {
+          let title = "No learners found";
+          let desc = "Try searching by another name, city, or role.";
+          if (state.filter === "pending" && !query && totalConnectable > 0) {
             title = "You're all caught up!";
-            desc = "You've sent connection requests to everyone in the directory so far.";
-          } else if (state.filter === "pending" && totalOthers === 0) {
-            title = "Waiting for cohort members";
-            desc = "Share this link in your WhatsApp group so others can join.";
+            desc = "You've sent requests to everyone who has a LinkedIn link so far.";
+          } else if (state.filter === "missing" && !query) {
+            title = "Everyone has a LinkedIn profile!";
+            desc = "All cohort members have added their LinkedIn links.";
           }
           els.memberList.innerHTML = `
             <div class="empty-state">
@@ -1533,50 +1993,78 @@
         }
 
         els.memberList.innerHTML = visibleMembers.map((member) => {
-          const isSelf = member.key === state.currentUser.key;
-          const isConnected = state.connected.has(member.key);
+          const isSelf = isCurrentUser(member);
+          const hasLinkedin = Boolean(member.linkedin);
+          const isConnected = hasLinkedin && isMemberConnected(member);
           const initials = getInitials(member.name);
-          const color = getAvatarColor(member.key || member.name);
+          const color = getAvatarColor(member.id || member.name);
+          const safeId = escapeHtml(member.id);
           const safeName = escapeHtml(member.name);
           const safeRole = escapeHtml(member.role);
           const safeUrl = escapeHtml(member.linkedin);
-          const safeHandle = escapeHtml(getLinkedinDisplayHandle(member.linkedin));
-          const safeKey = escapeHtml(member.key);
+          const metaParts = formatMemberMeta(member);
+
+          const editPencilSvg = `
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+              <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+            </svg>
+          `;
 
           let actionHtml;
           if (isSelf) {
             actionHtml = `
-              <button class="btn btn-secondary btn-sm" type="button" data-action="edit-self">
+              <button class="btn btn-secondary btn-sm" type="button" data-action="edit-member" data-id="${safeId}">
+                ${editPencilSvg}
                 Edit My Profile
+              </button>
+            `;
+          } else if (!hasLinkedin) {
+            actionHtml = `
+              <button class="btn btn-warning-outline btn-sm" type="button" data-action="edit-member" data-id="${safeId}">
+                ${editPencilSvg}
+                Add LinkedIn
               </button>
             `;
           } else if (isConnected) {
             actionHtml = `
-              <button class="btn btn-connected btn-sm" type="button" data-action="toggle-connect" data-key="${safeKey}" title="Click to undo connection status">
+              <button class="btn btn-connected btn-sm" type="button" data-action="toggle-connect" data-id="${safeId}" title="Click to undo">
                 Request Sent &#10003;
+              </button>
+              <button class="btn btn-secondary btn-icon-sm" type="button" data-action="edit-member" data-id="${safeId}" title="Edit or fix LinkedIn URL" aria-label="Edit LinkedIn URL for ${safeName}">
+                ${editPencilSvg}
               </button>
             `;
           } else {
             actionHtml = `
-              <button class="btn btn-primary btn-sm" type="button" data-action="connect" data-key="${safeKey}" data-url="${safeUrl}">
+              <button class="btn btn-primary btn-sm" type="button" data-action="connect" data-id="${safeId}" data-url="${safeUrl}">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
                 </svg>
                 Connect on LinkedIn
               </button>
+              <button class="btn btn-secondary btn-icon-sm" type="button" data-action="edit-member" data-id="${safeId}" title="Edit or fix LinkedIn URL" aria-label="Edit LinkedIn URL for ${safeName}">
+                ${editPencilSvg}
+              </button>
             `;
           }
 
+          const nameTag = hasLinkedin
+            ? `<a class="member-name" href="${safeUrl}" target="_blank" rel="noopener noreferrer">${safeName}</a>`
+            : `<span class="member-name">${safeName}</span>`;
+
           return `
-            <article class="member-card ${isSelf ? "is-self" : ""}">
+            <article class="member-card ${isSelf ? "is-self" : ""} ${!hasLinkedin ? "is-missing" : ""}">
               <div class="member-main">
                 <div class="avatar" style="background: ${color};" aria-hidden="true">${escapeHtml(initials)}</div>
                 <div class="member-info">
                   <div class="member-name-row">
-                    <a class="member-name" href="${safeUrl}" target="_blank" rel="noopener noreferrer">${safeName}</a>
+                    ${nameTag}
                     ${isSelf ? '<span class="you-pill">You</span>' : ""}
+                    ${!hasLinkedin ? '<span class="missing-pill">LinkedIn missing</span>' : ""}
                   </div>
-                  ${safeRole ? `<div class="member-role">${safeRole}</div>` : `<div class="member-handle">${safeHandle}</div>`}
+                  ${safeRole ? `<div class="member-role">${safeRole}</div>` : ""}
+                  ${metaParts.length > 0 ? `<div class="member-meta">${metaParts.map(escapeHtml).join(' <span class="meta-dot">&bull;</span> ')}</div>` : ""}
                 </div>
               </div>
               <div class="member-actions">
@@ -1619,45 +2107,62 @@
         const key = normalizeLinkedinKey(linkedin);
 
         els.regSubmitBtn.disabled = true;
-        els.regSubmitBtn.textContent = "Checking directory...";
+        els.regSubmitBtn.textContent = "Signing in...";
 
         try {
-          // Make sure we have fresh members to detect returning users accurately
-          if (state.members.length === 0) {
-            await fetchMembers({ silent: true });
+          const picked = state.selectedGateMember;
+          const existing = picked || findMatchingMember(state.members, { name, linkedin, key });
+
+          const needsBackendSave = !existing ||
+            !existing.verified ||
+            existing.key !== key ||
+            existing.name !== name ||
+            (role && existing.role !== role);
+
+          if (needsBackendSave) {
+            els.regSubmitBtn.textContent = "Saving profile...";
+            await saveMemberToBackend({
+              name,
+              linkedin,
+              role: role || (existing ? existing.role : ""),
+              previousLinkedin: existing && existing.linkedin ? existing.linkedin : ""
+            });
+
+            // Optimistically update local merged state
+            state.liveMembers.push({
+              name,
+              linkedin,
+              role: role || (existing ? existing.role : ""),
+              key
+            });
+            persistLiveCache();
+            state.members = buildMergedMembers(state.liveMembers);
           }
 
-          const existing = state.members.find((m) => m.key === key);
-          if (existing) {
-            // Returning user detected: sign back into existing profile
-            state.currentUser = existing;
-            persistUser();
-            render();
-            showToast(`Welcome back, ${existing.name}!`);
-            fetchMembers({ silent: true });
-            return;
-          }
+          const resolved = findMatchingMember(state.members, {
+            id: existing ? existing.id : null,
+            name,
+            linkedin,
+            key
+          }) || {
+            id: `live-${key}`,
+            rosterName: name,
+            name,
+            linkedin,
+            key,
+            role,
+            city: "",
+            exp: ""
+          };
 
-          els.regSubmitBtn.textContent = "Joining directory...";
-          const result = await saveMemberToBackend({ name, linkedin, role });
-
-          // Handle backend-reported duplicate gracefully
-          const returnedMember = result && (result.member || result.data);
-          if (returnedMember && typeof returnedMember === "object" && !Array.isArray(returnedMember) && returnedMember.linkedin) {
-            state.currentUser = normalizeMemberRecord(returnedMember);
-          } else {
-            state.currentUser = { name, linkedin, role, key };
-          }
-
-          // Optimistically add to list & refresh from backend
-          state.members = deduplicateMembers([...state.members, state.currentUser]);
+          state.currentUser = resolved;
           persistUser();
-          persistMembersCache();
+          loadConnectedForCurrentUser();
           render();
 
-          showToast(result && (result.duplicate || result.exists)
-            ? `Welcome back, ${state.currentUser.name}!`
-            : "You're in! Start connecting with your cohort."
+          showToast(existing && !needsBackendSave
+            ? `Welcome back, ${resolved.name}!`
+            : `Welcome, ${resolved.name}! Your profile is live.`
           );
 
           fetchMembers({ silent: true });
@@ -1675,51 +2180,81 @@
         if (!btn) return;
 
         const action = btn.dataset.action;
-        if (action === "edit-self") {
-          openEditModal();
+        const id = btn.dataset.id;
+        const member = state.members.find((m) => m.id === id);
+        if (!member) return;
+
+        if (action === "edit-member") {
+          openEditModal(member);
           return;
         }
 
-        const key = btn.dataset.key;
-        if (!key) return;
-
         if (action === "connect") {
-          const url = btn.dataset.url;
+          const url = btn.dataset.url || member.linkedin;
           if (url) {
             window.open(url, "_blank", "noopener,noreferrer");
           }
-          state.connected.add(key);
-          persistConnected();
+          setMemberConnected(member, true);
           render();
           showToast("Marked as Request Sent");
         } else if (action === "toggle-connect") {
-          if (state.connected.has(key)) {
-            state.connected.delete(key);
-            persistConnected();
-            render();
-            showToast("Marked as not yet connected");
-          }
+          setMemberConnected(member, false);
+          render();
+          showToast("Marked as not connected");
         }
       }
 
-      function openEditModal() {
-        if (!state.currentUser) return;
-        els.editName.value = state.currentUser.name || "";
-        els.editLinkedin.value = state.currentUser.linkedin || "";
-        els.editRole.value = state.currentUser.role || "";
+      function openEditModal(targetMember) {
+        const member = targetMember || state.currentUser;
+        if (!member) return;
+
+        const isSelf = isCurrentUser(member);
+        state.editingMember = member;
+        state.editingIsSelf = isSelf;
+
+        const meta = formatMemberMeta(member).join(" · ");
+
+        if (isSelf) {
+          els.editModalTitle.textContent = "Edit My Profile";
+          els.editModalSubtitle.classList.add("hidden");
+          els.editName.readOnly = false;
+          els.signOutBtn.classList.remove("hidden");
+        } else {
+          els.editModalTitle.textContent = member.linkedin ? "Fix LinkedIn Profile Link" : "Add Missing LinkedIn Link";
+          els.editModalSubtitle.textContent = meta
+            ? `Updating LinkedIn profile for ${member.name} (${meta}). Changes update the live cohort directory for everyone.`
+            : `Updating LinkedIn profile for ${member.name}. Changes update the live cohort directory for everyone.`;
+          els.editModalSubtitle.classList.remove("hidden");
+          // Keep roster name locked when fixing another learner's link so it maps cleanly to their exact roster row
+          els.editName.readOnly = Boolean(member.fromRoster);
+          els.signOutBtn.classList.add("hidden");
+        }
+
+        els.editName.value = member.name || "";
+        els.editLinkedin.value = member.linkedin || "";
+        els.editRole.value = member.role || "";
         els.editError.classList.add("hidden");
         els.editName.classList.remove("input-error");
         els.editLinkedin.classList.remove("input-error");
         els.editModalBackdrop.classList.remove("hidden");
-        els.editName.focus();
+
+        if (!member.linkedin || !isSelf) {
+          els.editLinkedin.focus();
+        } else {
+          els.editName.focus();
+        }
       }
 
       function closeEditModal() {
         els.editModalBackdrop.classList.add("hidden");
+        state.editingMember = null;
       }
 
       async function handleEditSubmit(event) {
         event.preventDefault();
+        const target = state.editingMember;
+        if (!target) return;
+
         els.editError.classList.add("hidden");
         els.editName.classList.remove("input-error");
         els.editLinkedin.classList.remove("input-error");
@@ -1742,10 +2277,9 @@
           return;
         }
 
-        const previousLinkedin = state.currentUser ? state.currentUser.linkedin : "";
-        const previousKey = state.currentUser ? state.currentUser.key : "";
         const linkedin = urlCheck.url;
         const newKey = normalizeLinkedinKey(linkedin);
+        const previousLinkedin = target.linkedin || "";
 
         els.saveEditBtn.disabled = true;
         els.saveEditBtn.textContent = "Saving...";
@@ -1753,20 +2287,25 @@
         try {
           await saveMemberToBackend({ name, linkedin, role, previousLinkedin });
 
-          const updated = { name, linkedin, role, key: newKey };
-          state.currentUser = updated;
-          state.members = deduplicateMembers([
-            ...state.members.filter((m) => m.key !== previousKey && m.key !== newKey),
-            updated
-          ]);
-          persistUser();
-          persistMembersCache();
+          state.liveMembers.push({ name, linkedin, role, key: newKey });
+          persistLiveCache();
+          state.members = buildMergedMembers(state.liveMembers);
+
+          if (state.editingIsSelf) {
+            const updatedSelf = findMatchingMember(state.members, { id: target.id, name, linkedin, key: newKey });
+            if (updatedSelf) {
+              state.currentUser = updatedSelf;
+              persistUser();
+              loadConnectedForCurrentUser();
+            }
+          }
+
           closeEditModal();
           render();
-          showToast("Profile updated!");
+          showToast(state.editingIsSelf ? "Your profile was updated!" : `Updated LinkedIn link for ${name}!`);
           fetchMembers({ silent: true });
         } catch (err) {
-          els.editError.textContent = err && err.message ? err.message : "Could not save profile changes.";
+          els.editError.textContent = err && err.message ? err.message : "Could not save changes.";
           els.editError.classList.remove("hidden");
         } finally {
           els.saveEditBtn.disabled = false;
@@ -1776,9 +2315,14 @@
 
       function handleSignOut() {
         state.currentUser = null;
+        state.connected = new Set();
+        state.selectedGateMember = null;
         persistUser();
         closeEditModal();
         els.registerForm.reset();
+        els.selectedRosterChip.classList.add("hidden");
+        els.rosterSearchInput.value = "";
+        els.rosterResults.classList.add("hidden");
         els.regError.classList.add("hidden");
         render();
         showToast("Signed out on this device");
@@ -1807,12 +2351,25 @@
 
       function handleShareWhatsApp() {
         const shareUrl = window.location.href.split("#")[0];
-        const text = `Hey everyone! Add your LinkedIn profile to our Cohort Connect directory so we can all connect easily:\n${shareUrl}`;
+        const text = `Hey everyone! Our GenAI IITB Cohort Connect directory is live with all cohort members — find your name to verify or add your LinkedIn link and connect easily:\n${shareUrl}`;
         const waUrl = `https://wa.me/?text=${encodeURIComponent(text)}`;
         window.open(waUrl, "_blank", "noopener,noreferrer");
       }
 
       // ---------- Wire Events & Bootstrap ----------
+
+      els.rosterSearchInput.addEventListener("input", () => {
+        renderRosterSuggestions(els.rosterSearchInput.value);
+      });
+
+      els.rosterResults.addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-roster-id]");
+        if (!btn) return;
+        const member = state.members.find((m) => m.id === btn.dataset.rosterId);
+        if (member) selectGateMember(member);
+      });
+
+      els.clearRosterSelectionBtn.addEventListener("click", clearGateSelection);
 
       els.registerForm.addEventListener("submit", handleRegisterSubmit);
       els.memberList.addEventListener("click", handleMemberListClick);
@@ -1841,11 +2398,16 @@
         render();
       });
 
+      els.filterMissingBtn.addEventListener("click", () => {
+        state.filter = "missing";
+        render();
+      });
+
       els.refreshBtn.addEventListener("click", () => fetchMembers());
       els.copyLinkBtn.addEventListener("click", handleCopyLink);
       els.shareWhatsAppBtn.addEventListener("click", handleShareWhatsApp);
 
-      els.editProfileBtn.addEventListener("click", openEditModal);
+      els.editProfileBtn.addEventListener("click", () => openEditModal(state.currentUser));
       els.closeModalBtn.addEventListener("click", closeEditModal);
       els.cancelEditBtn.addEventListener("click", closeEditModal);
       els.editForm.addEventListener("submit", handleEditSubmit);
