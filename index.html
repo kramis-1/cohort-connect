@@ -1,0 +1,1871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Cohort Connect — LinkedIn Directory</title>
+  <meta name="description" content="Join our cohort LinkedIn directory, connect with fellow members, and track your connections in one place." />
+  <meta property="og:title" content="Cohort Connect — LinkedIn Directory" />
+  <meta property="og:description" content="Add your LinkedIn profile to unlock the live cohort directory and connect with everyone." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0a66c2" />
+
+  <style>
+    :root {
+      --bg: #f4f6fa;
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --primary: #0a66c2;
+      --primary-hover: #004182;
+      --primary-soft: #e8f3ff;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --success-border: #a7f3d0;
+      --whatsapp: #16a34a;
+      --whatsapp-hover: #15803d;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --warning-soft: #fffbeb;
+      --warning-border: #fde68a;
+      --warning-text: #92400e;
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 20px 44px rgba(15, 23, 42, 0.16);
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.45;
+    }
+
+    button, input {
+      font-family: inherit;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Layout Container */
+    .app-shell {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 16px 14px 48px;
+    }
+
+    /* Top Brand Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0a66c2 0%, #2563eb 100%);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(10, 102, 194, 0.25);
+    }
+
+    .brand-text h1 {
+      font-size: 1.15rem;
+      font-weight: 750;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .brand-text p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 10px 14px;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.08s ease;
+      text-decoration: none;
+      white-space: nowrap;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-subtle);
+      border-color: var(--border-strong);
+    }
+
+    .btn-whatsapp {
+      background: var(--whatsapp);
+      color: #fff;
+    }
+
+    .btn-whatsapp:hover:not(:disabled) {
+      background: var(--whatsapp-hover);
+    }
+
+    .btn-connected {
+      background: var(--success-soft);
+      color: var(--success);
+      border-color: var(--success-border);
+    }
+
+    .btn-connected:hover:not(:disabled) {
+      background: #d1fae5;
+    }
+
+    .btn-ghost-danger {
+      background: transparent;
+      color: var(--danger);
+      border-color: transparent;
+      padding: 8px 10px;
+      font-size: 0.84rem;
+    }
+
+    .btn-ghost-danger:hover {
+      background: var(--danger-soft);
+    }
+
+    .btn-sm {
+      padding: 7px 11px;
+      font-size: 0.82rem;
+      border-radius: 9px;
+    }
+
+    .btn-icon {
+      width: 38px;
+      height: 38px;
+      padding: 0;
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Registration Gate */
+    .gate-card {
+      padding: 24px 20px;
+      margin-top: 8px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .gate-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 650;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 5px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .gate-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin-bottom: 6px;
+    }
+
+    .gate-subtitle {
+      font-size: 0.93rem;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+    }
+
+    /* Form Controls */
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      font-weight: 650;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .form-optional {
+      font-weight: 500;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 0.96rem;
+      color: var(--text);
+      background: var(--surface);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(10, 102, 194, 0.14);
+    }
+
+    .form-input.input-error {
+      border-color: var(--danger);
+    }
+
+    .form-hint {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 5px;
+    }
+
+    .form-error {
+      font-size: 0.82rem;
+      color: var(--danger);
+      margin-top: 6px;
+      font-weight: 500;
+    }
+
+    .gate-footer-note {
+      margin-top: 14px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* Alert Banners */
+    .alert {
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      font-size: 0.86rem;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      line-height: 1.4;
+    }
+
+    .alert-warning {
+      background: var(--warning-soft);
+      border: 1px solid var(--warning-border);
+      color: var(--warning-text);
+    }
+
+    .alert-danger {
+      background: var(--danger-soft);
+      border: 1px solid #fecaca;
+      color: #991b1b;
+    }
+
+    .alert-info {
+      background: var(--primary-soft);
+      border: 1px solid #bfdbfe;
+      color: #1e40af;
+    }
+
+    /* Summary & Progress Panel */
+    .summary-card {
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .welcome-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .welcome-user {
+      min-width: 0;
+    }
+
+    .welcome-greeting {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .welcome-name {
+      font-size: 1.02rem;
+      font-weight: 750;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .progress-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .progress-label {
+      font-size: 0.86rem;
+      font-weight: 650;
+      color: var(--text);
+    }
+
+    .progress-pct {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .progress-pct.complete {
+      color: var(--success);
+    }
+
+    .progress-track {
+      height: 9px;
+      width: 100%;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #0a66c2 0%, #2563eb 100%);
+      border-radius: 999px;
+      transition: width 0.3s ease, background 0.3s ease;
+    }
+
+    .progress-fill.complete {
+      background: linear-gradient(90deg, #059669 0%, #10b981 100%);
+    }
+
+    /* Share Row */
+    .share-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Search & Filter Toolbar */
+    .toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      color: var(--text-muted);
+      pointer-events: none;
+      display: flex;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 11px 38px 11px 40px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      font-size: 0.94rem;
+      color: var(--text);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(10, 102, 194, 0.12);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      width: 28px;
+      height: 28px;
+      border: none;
+      border-radius: 50%;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .search-clear:hover {
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .filter-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: #e9eef5;
+      padding: 3px;
+      border-radius: 11px;
+      gap: 3px;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      font-weight: 650;
+      padding: 7px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.1);
+    }
+
+    .seg-count {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.08);
+      color: inherit;
+    }
+
+    .seg-btn.active .seg-count {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    /* Member Directory List */
+    .member-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .member-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .member-card.is-self {
+      background: linear-gradient(180deg, #f8fbff 0%, #ffffff 100%);
+      border-color: #bfdbfe;
+    }
+
+    .member-main {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-weight: 750;
+      font-size: 0.94rem;
+      color: #fff;
+      flex-shrink: 0;
+      letter-spacing: 0.02em;
+    }
+
+    .member-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .member-name-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .member-name {
+      font-size: 0.97rem;
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 100%;
+    }
+
+    .member-name:hover {
+      color: var(--primary);
+      text-decoration: underline;
+    }
+
+    .you-pill {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 2px 7px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .member-role {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .member-handle {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .member-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    /* Mobile stacking for member cards on narrow screens */
+    @media (max-width: 480px) {
+      .member-card {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .member-actions {
+        width: 100%;
+      }
+
+      .member-actions .btn {
+        flex: 1;
+      }
+
+      .share-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Loading & Empty States */
+    .skeleton-card {
+      height: 76px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.3s infinite;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      color: var(--text-secondary);
+    }
+
+    .empty-state h3 {
+      font-size: 1rem;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .empty-state p {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(3px);
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 460px;
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      padding: 22px 20px;
+      animation: popIn 0.16s ease-out;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .modal-title {
+      font-size: 1.12rem;
+      font-weight: 750;
+    }
+
+    .modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: none;
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .modal-close:hover {
+      background: var(--border);
+      color: var(--text);
+    }
+
+    .modal-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .modal-actions-right {
+      display: flex;
+      gap: 8px;
+    }
+
+    /* Toast */
+    .toast-container {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 200;
+      pointer-events: none;
+      width: calc(100% - 28px);
+      max-width: 420px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .toast {
+      background: #0f172a;
+      color: #fff;
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 550;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .spin {
+      animation: spin 0.9s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>Cohort Connect</h1>
+          <p>Shared LinkedIn Directory</p>
+        </div>
+      </div>
+
+      <div id="topbarActions" class="topbar-actions hidden">
+        <button id="refreshBtn" class="btn btn-secondary btn-icon" type="button" title="Refresh directory" aria-label="Refresh directory">
+          <svg id="refreshIcon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+            <path d="M3 3v5h5"/>
+            <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/>
+            <path d="M16 16h5v5"/>
+          </svg>
+        </button>
+        <button id="editProfileBtn" class="btn btn-secondary btn-sm" type="button">
+          Edit Profile
+        </button>
+      </div>
+    </header>
+
+    <!-- Global Status / Error Banner -->
+    <div id="statusBanner" class="alert alert-warning hidden" role="alert"></div>
+
+    <!-- Registration Gate View -->
+    <main id="gateView">
+      <section class="card gate-card">
+        <div class="gate-badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+          </svg>
+          <span id="gateCountBadge">Cohort LinkedIn Directory</span>
+        </div>
+
+        <h2 class="gate-title">Join the cohort directory</h2>
+        <p class="gate-subtitle">
+          Add your LinkedIn profile once to unlock everyone's profiles and easily track who you've connected with.
+        </p>
+
+        <form id="registerForm" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="regName">Full Name</label>
+            <input
+              id="regName"
+              class="form-input"
+              type="text"
+              placeholder="e.g., Priya Sharma"
+              autocomplete="name"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="regLinkedin">LinkedIn Profile URL</label>
+            <input
+              id="regLinkedin"
+              class="form-input"
+              type="url"
+              inputmode="url"
+              placeholder="linkedin.com/in/your-handle"
+              autocomplete="url"
+              required
+            />
+            <p class="form-hint">We'll add https:// automatically. Already registered? Enter your LinkedIn URL to sign back in.</p>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="regRole">
+              <span>Role / Headline</span>
+              <span class="form-optional">Optional</span>
+            </label>
+            <input
+              id="regRole"
+              class="form-input"
+              type="text"
+              placeholder="e.g., Product Manager @ Acme"
+              maxlength="120"
+            />
+          </div>
+
+          <div id="regError" class="form-error hidden" role="alert"></div>
+
+          <button id="regSubmitBtn" class="btn btn-primary btn-block" type="submit" style="margin-top: 14px; padding: 13px 16px;">
+            Unlock Directory
+          </button>
+        </form>
+
+        <p class="gate-footer-note">
+          Your connection checklist is saved privately on this device.
+        </p>
+      </section>
+    </main>
+
+    <!-- Directory View -->
+    <main id="directoryView" class="hidden">
+      <!-- Progress & Share Card -->
+      <section class="card summary-card">
+        <div class="welcome-row">
+          <div class="welcome-user">
+            <div class="welcome-greeting">Signed in as</div>
+            <div id="currentUserName" class="welcome-name">—</div>
+          </div>
+          <span id="totalMembersPill" class="you-pill">0 members</span>
+        </div>
+
+        <div class="progress-header">
+          <span id="progressText" class="progress-label">Connected with 0 of 0 members</span>
+          <span id="progressPct" class="progress-pct">0%</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+
+        <div class="share-row">
+          <button id="copyLinkBtn" class="btn btn-secondary btn-sm" type="button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+            </svg>
+            Copy Link
+          </button>
+          <button id="shareWhatsAppBtn" class="btn btn-whatsapp btn-sm" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.37-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.26-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.58.17.29.75 1.24 1.61 2 1.11.99 2.04 1.3 2.33 1.44.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/>
+            </svg>
+            Share on WhatsApp
+          </button>
+        </div>
+      </section>
+
+      <!-- Search & Filter -->
+      <section class="toolbar">
+        <div class="search-box">
+          <span class="search-icon" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+          </span>
+          <input
+            id="searchInput"
+            class="search-input"
+            type="search"
+            placeholder="Search by name or role..."
+            aria-label="Search cohort members"
+          />
+          <button id="searchClearBtn" class="search-clear hidden" type="button" aria-label="Clear search">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"/>
+              <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="filter-row">
+          <div class="segmented" role="tablist" aria-label="Filter members">
+            <button id="filterAllBtn" class="seg-btn active" type="button" role="tab" aria-selected="true">
+              All Members <span id="countAll" class="seg-count">0</span>
+            </button>
+            <button id="filterPendingBtn" class="seg-btn" type="button" role="tab" aria-selected="false">
+              Not Yet Connected <span id="countPending" class="seg-count">0</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Member List -->
+      <section id="memberList" class="member-list" aria-live="polite"></section>
+    </main>
+  </div>
+
+  <!-- Edit Profile Modal -->
+  <div id="editModalBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="editModalTitle" class="modal-title">Edit My Profile</h2>
+        <button id="closeModalBtn" class="modal-close" type="button" aria-label="Close modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <form id="editForm" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="editName">Full Name</label>
+          <input id="editName" class="form-input" type="text" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="editLinkedin">LinkedIn Profile URL</label>
+          <input id="editLinkedin" class="form-input" type="url" inputmode="url" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="editRole">
+            <span>Role / Headline</span>
+            <span class="form-optional">Optional</span>
+          </label>
+          <input id="editRole" class="form-input" type="text" maxlength="120" placeholder="e.g., Data Scientist @ FinTech" />
+        </div>
+
+        <div id="editError" class="form-error hidden" role="alert"></div>
+
+        <div class="modal-actions">
+          <button id="signOutBtn" class="btn btn-ghost-danger" type="button">Switch Account</button>
+          <div class="modal-actions-right">
+            <button id="cancelEditBtn" class="btn btn-secondary btn-sm" type="button">Cancel</button>
+            <button id="saveEditBtn" class="btn btn-primary btn-sm" type="submit">Save Changes</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast-container" aria-live="polite">
+    <div id="toast" class="toast"></div>
+  </div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw2F8115IWdygkFShSHI1f_deO5a1bAw9_3X9ayJ72wyGY6YKboXYcTG07kdUojRLnsyQ/exec";
+
+      const STORAGE_KEYS = {
+        USER: "cohort_connect_user_v1",
+        CONNECTED: "cohort_connect_connected_v1",
+        MEMBERS_CACHE: "cohort_connect_members_cache_v1"
+      };
+
+      const AVATAR_COLORS = [
+        "#0a66c2", "#2563eb", "#7c3aed", "#0d9488",
+        "#059669", "#d97706", "#dc2626", "#db2777", "#4f46e5"
+      ];
+
+      // App State
+      const state = {
+        currentUser: null,        // { name, linkedin, role }
+        members: [],              // [{ name, linkedin, role }]
+        connected: new Set(),     // normalized LinkedIn keys
+        filter: "all",            // "all" | "pending"
+        search: "",
+        loading: false,
+        syncError: null
+      };
+
+      // DOM References
+      const els = {
+        gateView: document.getElementById("gateView"),
+        directoryView: document.getElementById("directoryView"),
+        topbarActions: document.getElementById("topbarActions"),
+        statusBanner: document.getElementById("statusBanner"),
+        gateCountBadge: document.getElementById("gateCountBadge"),
+
+        registerForm: document.getElementById("registerForm"),
+        regName: document.getElementById("regName"),
+        regLinkedin: document.getElementById("regLinkedin"),
+        regRole: document.getElementById("regRole"),
+        regError: document.getElementById("regError"),
+        regSubmitBtn: document.getElementById("regSubmitBtn"),
+
+        currentUserName: document.getElementById("currentUserName"),
+        totalMembersPill: document.getElementById("totalMembersPill"),
+        progressText: document.getElementById("progressText"),
+        progressPct: document.getElementById("progressPct"),
+        progressBar: document.getElementById("progressBar"),
+        progressFill: document.getElementById("progressFill"),
+
+        copyLinkBtn: document.getElementById("copyLinkBtn"),
+        shareWhatsAppBtn: document.getElementById("shareWhatsAppBtn"),
+        refreshBtn: document.getElementById("refreshBtn"),
+        refreshIcon: document.getElementById("refreshIcon"),
+        editProfileBtn: document.getElementById("editProfileBtn"),
+
+        searchInput: document.getElementById("searchInput"),
+        searchClearBtn: document.getElementById("searchClearBtn"),
+        filterAllBtn: document.getElementById("filterAllBtn"),
+        filterPendingBtn: document.getElementById("filterPendingBtn"),
+        countAll: document.getElementById("countAll"),
+        countPending: document.getElementById("countPending"),
+        memberList: document.getElementById("memberList"),
+
+        editModalBackdrop: document.getElementById("editModalBackdrop"),
+        editForm: document.getElementById("editForm"),
+        editName: document.getElementById("editName"),
+        editLinkedin: document.getElementById("editLinkedin"),
+        editRole: document.getElementById("editRole"),
+        editError: document.getElementById("editError"),
+        saveEditBtn: document.getElementById("saveEditBtn"),
+        closeModalBtn: document.getElementById("closeModalBtn"),
+        cancelEditBtn: document.getElementById("cancelEditBtn"),
+        signOutBtn: document.getElementById("signOutBtn"),
+
+        toast: document.getElementById("toast")
+      };
+
+      // ---------- URL & Member Utilities ----------
+
+      function formatLinkedinUrl(raw) {
+        let value = (raw || "").trim();
+        if (!value) return "";
+        if (!/^https?:\/\//i.test(value)) {
+          value = "https://" + value.replace(/^\/+/, "");
+        }
+        return value;
+      }
+
+      function validateLinkedinUrl(raw) {
+        const formatted = formatLinkedinUrl(raw);
+        if (!formatted) {
+          return { valid: false, error: "Please enter your LinkedIn profile URL." };
+        }
+        try {
+          const parsed = new URL(formatted);
+          const host = parsed.hostname.toLowerCase();
+          if (host !== "linkedin.com" && !host.endsWith(".linkedin.com")) {
+            return { valid: false, error: "URL must be a valid linkedin.com profile link." };
+          }
+          if (!parsed.pathname || parsed.pathname === "/") {
+            return { valid: false, error: "Please include your profile path (e.g., linkedin.com/in/your-name)." };
+          }
+          // Clean query/hash clutter while preserving canonical https URL
+          const cleanPath = parsed.pathname.replace(/\/+$/, "");
+          return { valid: true, url: `https://${parsed.hostname.toLowerCase()}${cleanPath}` };
+        } catch {
+          return { valid: false, error: "Please enter a valid LinkedIn URL (e.g., linkedin.com/in/your-name)." };
+        }
+      }
+
+      function normalizeLinkedinKey(raw) {
+        const formatted = formatLinkedinUrl(raw);
+        try {
+          const parsed = new URL(formatted);
+          const host = parsed.hostname.toLowerCase().replace(/^(www\.|[a-z]{2}\.)/, "");
+          const path = parsed.pathname.toLowerCase().replace(/\/+$/, "");
+          return `${host}${path}`;
+        } catch {
+          return (raw || "").trim().toLowerCase().replace(/^https?:\/\//, "").replace(/^www\./, "").replace(/\/+$/, "");
+        }
+      }
+
+      function getLinkedinDisplayHandle(url) {
+        try {
+          const parsed = new URL(formatLinkedinUrl(url));
+          const path = parsed.pathname.replace(/\/+$/, "");
+          return `linkedin.com${path}`;
+        } catch {
+          return url || "";
+        }
+      }
+
+      function normalizeMemberRecord(item) {
+        if (!item || typeof item !== "object") return null;
+        const name = String(item.name ?? item.Name ?? item.fullName ?? item["Full Name"] ?? "").trim();
+        const rawLinkedin = String(item.linkedin ?? item.LinkedIn ?? item.linkedinUrl ?? item["LinkedIn URL"] ?? item.url ?? "").trim();
+        const role = String(item.role ?? item.Role ?? item.headline ?? item.Headline ?? item["Role / Headline"] ?? "").trim();
+
+        if (!name && !rawLinkedin) return null;
+        const linkedin = formatLinkedinUrl(rawLinkedin);
+        return {
+          name: name || "Cohort Member",
+          linkedin,
+          role,
+          key: normalizeLinkedinKey(linkedin)
+        };
+      }
+
+      function deduplicateMembers(list) {
+        const map = new Map();
+        for (const raw of list) {
+          const member = normalizeMemberRecord(raw);
+          if (!member || !member.key) continue;
+          // Keep the latest entry if backend returns duplicates
+          map.set(member.key, member);
+        }
+        return Array.from(map.values());
+      }
+
+      function getInitials(name) {
+        const parts = (name || "?").trim().split(/\s+/).filter(Boolean);
+        if (parts.length === 0) return "?";
+        if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+        return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+      }
+
+      function getAvatarColor(seed) {
+        let hash = 0;
+        const str = seed || "cohort";
+        for (let i = 0; i < str.length; i++) {
+          hash = ((hash << 5) - hash) + str.charCodeAt(i);
+          hash |= 0;
+        }
+        return AVATAR_COLORS[Math.abs(hash) % AVATAR_COLORS.length];
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      // ---------- Storage Helpers ----------
+
+      function loadLocalState() {
+        try {
+          const savedUser = localStorage.getItem(STORAGE_KEYS.USER);
+          if (savedUser) {
+            const parsed = JSON.parse(savedUser);
+            if (parsed && parsed.name && parsed.linkedin) {
+              state.currentUser = normalizeMemberRecord(parsed);
+            }
+          }
+        } catch { /* ignore storage errors */ }
+
+        try {
+          const savedConnected = localStorage.getItem(STORAGE_KEYS.CONNECTED);
+          if (savedConnected) {
+            const arr = JSON.parse(savedConnected);
+            if (Array.isArray(arr)) {
+              state.connected = new Set(arr.map(normalizeLinkedinKey).filter(Boolean));
+            }
+          }
+        } catch { /* ignore storage errors */ }
+
+        try {
+          const cachedMembers = localStorage.getItem(STORAGE_KEYS.MEMBERS_CACHE);
+          if (cachedMembers) {
+            const arr = JSON.parse(cachedMembers);
+            if (Array.isArray(arr)) {
+              state.members = deduplicateMembers(arr);
+            }
+          }
+        } catch { /* ignore storage errors */ }
+      }
+
+      function persistUser() {
+        try {
+          if (state.currentUser) {
+            localStorage.setItem(STORAGE_KEYS.USER, JSON.stringify(state.currentUser));
+          } else {
+            localStorage.removeItem(STORAGE_KEYS.USER);
+          }
+        } catch { /* ignore */ }
+      }
+
+      function persistConnected() {
+        try {
+          localStorage.setItem(STORAGE_KEYS.CONNECTED, JSON.stringify(Array.from(state.connected)));
+        } catch { /* ignore */ }
+      }
+
+      function persistMembersCache() {
+        try {
+          localStorage.setItem(STORAGE_KEYS.MEMBERS_CACHE, JSON.stringify(state.members));
+        } catch { /* ignore */ }
+      }
+
+      // ---------- API Layer ----------
+
+      function extractMembersArray(payload) {
+        if (Array.isArray(payload)) return payload;
+        if (payload && Array.isArray(payload.members)) return payload.members;
+        if (payload && Array.isArray(payload.data)) return payload.data;
+        if (payload && payload.result && Array.isArray(payload.result)) return payload.result;
+        return null;
+      }
+
+      async function fetchMembers({ silent = false } = {}) {
+        state.loading = true;
+        state.syncError = null;
+        if (!silent) {
+          els.refreshIcon.classList.add("spin");
+          if (state.currentUser && state.members.length === 0) {
+            renderSkeletons();
+          }
+        }
+
+        try {
+          const response = await fetch(SCRIPT_URL, {
+            method: "GET",
+            redirect: "follow"
+          });
+
+          const text = await response.text();
+          let json;
+          try {
+            json = JSON.parse(text);
+          } catch {
+            if (/accounts\.google\.com|ServiceLogin/i.test(text) || /<html/i.test(text)) {
+              throw new Error("Directory endpoint requires public access. Ask the admin to deploy the Apps Script Web App with access set to 'Anyone'.");
+            }
+            throw new Error("Received an unexpected response from the directory server.");
+          }
+
+          if (json && json.error) {
+            throw new Error(String(json.error));
+          }
+
+          const rawList = extractMembersArray(json);
+          if (!rawList) {
+            throw new Error("Directory response format was not recognized.");
+          }
+
+          state.members = deduplicateMembers(rawList);
+          persistMembersCache();
+
+          // Sync currentUser info from server if present
+          if (state.currentUser) {
+            const match = state.members.find((m) => m.key === state.currentUser.key);
+            if (match) {
+              state.currentUser = match;
+              persistUser();
+            }
+          }
+
+          hideBanner();
+        } catch (err) {
+          state.syncError = err && err.message ? err.message : "Unable to load the live directory right now.";
+          showBanner(state.syncError, "warning");
+        } finally {
+          state.loading = false;
+          els.refreshIcon.classList.remove("spin");
+          render();
+        }
+      }
+
+      async function saveMemberToBackend({ name, linkedin, role, previousLinkedin }) {
+        const payload = {
+          name,
+          linkedin,
+          role,
+          action: "register"
+        };
+        if (previousLinkedin && normalizeLinkedinKey(previousLinkedin) !== normalizeLinkedinKey(linkedin)) {
+          payload.previousLinkedin = previousLinkedin;
+        }
+
+        const response = await fetch(SCRIPT_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "text/plain;charset=utf-8"
+          },
+          body: JSON.stringify(payload),
+          redirect: "follow"
+        });
+
+        const text = await response.text();
+        let json = null;
+        try {
+          json = JSON.parse(text);
+        } catch {
+          if (/accounts\.google\.com|ServiceLogin/i.test(text) || /<html/i.test(text)) {
+            throw new Error("Cannot save profile: Apps Script Web App access must be set to 'Anyone'.");
+          }
+          if (!response.ok) {
+            throw new Error("Could not save profile to the directory.");
+          }
+        }
+
+        if (json && (json.error || json.status === "error" || json.ok === false)) {
+          throw new Error(json.error || json.message || "Could not save profile.");
+        }
+
+        return json;
+      }
+
+      // ---------- UI Helpers ----------
+
+      let toastTimer = null;
+      function showToast(message) {
+        els.toast.textContent = message;
+        els.toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          els.toast.classList.remove("show");
+        }, 2800);
+      }
+
+      function showBanner(message, type = "warning") {
+        els.statusBanner.className = `alert alert-${type}`;
+        els.statusBanner.textContent = message;
+        els.statusBanner.classList.remove("hidden");
+      }
+
+      function hideBanner() {
+        els.statusBanner.classList.add("hidden");
+      }
+
+      function renderSkeletons() {
+        els.memberList.innerHTML = `
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+        `;
+      }
+
+      // ---------- Rendering ----------
+
+      function render() {
+        if (state.members.length > 0) {
+          els.gateCountBadge.textContent = `${state.members.length} ${state.members.length === 1 ? "member" : "members"} already joined`;
+        } else {
+          els.gateCountBadge.textContent = "Cohort LinkedIn Directory";
+        }
+
+        if (!state.currentUser) {
+          els.gateView.classList.remove("hidden");
+          els.directoryView.classList.add("hidden");
+          els.topbarActions.classList.add("hidden");
+          return;
+        }
+
+        els.gateView.classList.add("hidden");
+        els.directoryView.classList.remove("hidden");
+        els.topbarActions.classList.remove("hidden");
+
+        // Ensure current user appears in displayed list even while syncing
+        const combinedMap = new Map();
+        for (const m of state.members) {
+          combinedMap.set(m.key, m);
+        }
+        if (!combinedMap.has(state.currentUser.key)) {
+          combinedMap.set(state.currentUser.key, state.currentUser);
+        }
+        const allMembers = Array.from(combinedMap.values());
+
+        // Sort: current user first, then alphabetical by name
+        allMembers.sort((a, b) => {
+          if (a.key === state.currentUser.key) return -1;
+          if (b.key === state.currentUser.key) return 1;
+          return a.name.localeCompare(b.name, undefined, { sensitivity: "base" });
+        });
+
+        // Progress metrics (exclude self so user can hit 100%)
+        const otherMembers = allMembers.filter((m) => m.key !== state.currentUser.key);
+        const connectedCount = otherMembers.filter((m) => state.connected.has(m.key)).length;
+        const totalOthers = otherMembers.length;
+        const pct = totalOthers > 0 ? Math.round((connectedCount / totalOthers) * 100) : 0;
+
+        els.currentUserName.textContent = state.currentUser.name;
+        els.totalMembersPill.textContent = `${allMembers.length} ${allMembers.length === 1 ? "member" : "members"}`;
+        els.progressText.textContent = `Connected with ${connectedCount} of ${totalOthers} ${totalOthers === 1 ? "member" : "members"}`;
+        els.progressPct.textContent = `${pct}%`;
+        els.progressBar.setAttribute("aria-valuenow", String(pct));
+        els.progressFill.style.width = `${pct}%`;
+
+        const isComplete = totalOthers > 0 && connectedCount === totalOthers;
+        els.progressPct.classList.toggle("complete", isComplete);
+        els.progressFill.classList.toggle("complete", isComplete);
+
+        // Counts on filter tabs
+        const pendingMembers = otherMembers.filter((m) => !state.connected.has(m.key));
+        els.countAll.textContent = String(allMembers.length);
+        els.countPending.textContent = String(pendingMembers.length);
+
+        els.filterAllBtn.classList.toggle("active", state.filter === "all");
+        els.filterAllBtn.setAttribute("aria-selected", String(state.filter === "all"));
+        els.filterPendingBtn.classList.toggle("active", state.filter === "pending");
+        els.filterPendingBtn.setAttribute("aria-selected", String(state.filter === "pending"));
+
+        // Apply filter & search
+        const query = state.search.trim().toLowerCase();
+        const baseList = state.filter === "pending" ? pendingMembers : allMembers;
+        const visibleMembers = query
+          ? baseList.filter((m) =>
+              m.name.toLowerCase().includes(query) ||
+              (m.role && m.role.toLowerCase().includes(query))
+            )
+          : baseList;
+
+        if (state.loading && allMembers.length <= 1) {
+          renderSkeletons();
+          return;
+        }
+
+        if (visibleMembers.length === 0) {
+          let title = "No members found";
+          let desc = "Try adjusting your search or filter.";
+          if (state.filter === "pending" && !query && totalOthers > 0) {
+            title = "You're all caught up!";
+            desc = "You've sent connection requests to everyone in the directory so far.";
+          } else if (state.filter === "pending" && totalOthers === 0) {
+            title = "Waiting for cohort members";
+            desc = "Share this link in your WhatsApp group so others can join.";
+          }
+          els.memberList.innerHTML = `
+            <div class="empty-state">
+              <h3>${escapeHtml(title)}</h3>
+              <p>${escapeHtml(desc)}</p>
+            </div>
+          `;
+          return;
+        }
+
+        els.memberList.innerHTML = visibleMembers.map((member) => {
+          const isSelf = member.key === state.currentUser.key;
+          const isConnected = state.connected.has(member.key);
+          const initials = getInitials(member.name);
+          const color = getAvatarColor(member.key || member.name);
+          const safeName = escapeHtml(member.name);
+          const safeRole = escapeHtml(member.role);
+          const safeUrl = escapeHtml(member.linkedin);
+          const safeHandle = escapeHtml(getLinkedinDisplayHandle(member.linkedin));
+          const safeKey = escapeHtml(member.key);
+
+          let actionHtml;
+          if (isSelf) {
+            actionHtml = `
+              <button class="btn btn-secondary btn-sm" type="button" data-action="edit-self">
+                Edit My Profile
+              </button>
+            `;
+          } else if (isConnected) {
+            actionHtml = `
+              <button class="btn btn-connected btn-sm" type="button" data-action="toggle-connect" data-key="${safeKey}" title="Click to undo connection status">
+                Request Sent &#10003;
+              </button>
+            `;
+          } else {
+            actionHtml = `
+              <button class="btn btn-primary btn-sm" type="button" data-action="connect" data-key="${safeKey}" data-url="${safeUrl}">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                </svg>
+                Connect on LinkedIn
+              </button>
+            `;
+          }
+
+          return `
+            <article class="member-card ${isSelf ? "is-self" : ""}">
+              <div class="member-main">
+                <div class="avatar" style="background: ${color};" aria-hidden="true">${escapeHtml(initials)}</div>
+                <div class="member-info">
+                  <div class="member-name-row">
+                    <a class="member-name" href="${safeUrl}" target="_blank" rel="noopener noreferrer">${safeName}</a>
+                    ${isSelf ? '<span class="you-pill">You</span>' : ""}
+                  </div>
+                  ${safeRole ? `<div class="member-role">${safeRole}</div>` : `<div class="member-handle">${safeHandle}</div>`}
+                </div>
+              </div>
+              <div class="member-actions">
+                ${actionHtml}
+              </div>
+            </article>
+          `;
+        }).join("");
+      }
+
+      // ---------- Event Handlers ----------
+
+      async function handleRegisterSubmit(event) {
+        event.preventDefault();
+        els.regError.classList.add("hidden");
+        els.regName.classList.remove("input-error");
+        els.regLinkedin.classList.remove("input-error");
+
+        const name = els.regName.value.trim();
+        const role = els.regRole.value.trim();
+        const urlCheck = validateLinkedinUrl(els.regLinkedin.value);
+
+        if (!name) {
+          els.regName.classList.add("input-error");
+          els.regError.textContent = "Please enter your full name.";
+          els.regError.classList.remove("hidden");
+          els.regName.focus();
+          return;
+        }
+
+        if (!urlCheck.valid) {
+          els.regLinkedin.classList.add("input-error");
+          els.regError.textContent = urlCheck.error;
+          els.regError.classList.remove("hidden");
+          els.regLinkedin.focus();
+          return;
+        }
+
+        const linkedin = urlCheck.url;
+        const key = normalizeLinkedinKey(linkedin);
+
+        els.regSubmitBtn.disabled = true;
+        els.regSubmitBtn.textContent = "Checking directory...";
+
+        try {
+          // Make sure we have fresh members to detect returning users accurately
+          if (state.members.length === 0) {
+            await fetchMembers({ silent: true });
+          }
+
+          const existing = state.members.find((m) => m.key === key);
+          if (existing) {
+            // Returning user detected: sign back into existing profile
+            state.currentUser = existing;
+            persistUser();
+            render();
+            showToast(`Welcome back, ${existing.name}!`);
+            fetchMembers({ silent: true });
+            return;
+          }
+
+          els.regSubmitBtn.textContent = "Joining directory...";
+          const result = await saveMemberToBackend({ name, linkedin, role });
+
+          // Handle backend-reported duplicate gracefully
+          const returnedMember = result && (result.member || result.data);
+          if (returnedMember && typeof returnedMember === "object" && !Array.isArray(returnedMember) && returnedMember.linkedin) {
+            state.currentUser = normalizeMemberRecord(returnedMember);
+          } else {
+            state.currentUser = { name, linkedin, role, key };
+          }
+
+          // Optimistically add to list & refresh from backend
+          state.members = deduplicateMembers([...state.members, state.currentUser]);
+          persistUser();
+          persistMembersCache();
+          render();
+
+          showToast(result && (result.duplicate || result.exists)
+            ? `Welcome back, ${state.currentUser.name}!`
+            : "You're in! Start connecting with your cohort."
+          );
+
+          fetchMembers({ silent: true });
+        } catch (err) {
+          els.regError.textContent = err && err.message ? err.message : "Something went wrong. Please try again.";
+          els.regError.classList.remove("hidden");
+        } finally {
+          els.regSubmitBtn.disabled = false;
+          els.regSubmitBtn.textContent = "Unlock Directory";
+        }
+      }
+
+      function handleMemberListClick(event) {
+        const btn = event.target.closest("button[data-action]");
+        if (!btn) return;
+
+        const action = btn.dataset.action;
+        if (action === "edit-self") {
+          openEditModal();
+          return;
+        }
+
+        const key = btn.dataset.key;
+        if (!key) return;
+
+        if (action === "connect") {
+          const url = btn.dataset.url;
+          if (url) {
+            window.open(url, "_blank", "noopener,noreferrer");
+          }
+          state.connected.add(key);
+          persistConnected();
+          render();
+          showToast("Marked as Request Sent");
+        } else if (action === "toggle-connect") {
+          if (state.connected.has(key)) {
+            state.connected.delete(key);
+            persistConnected();
+            render();
+            showToast("Marked as not yet connected");
+          }
+        }
+      }
+
+      function openEditModal() {
+        if (!state.currentUser) return;
+        els.editName.value = state.currentUser.name || "";
+        els.editLinkedin.value = state.currentUser.linkedin || "";
+        els.editRole.value = state.currentUser.role || "";
+        els.editError.classList.add("hidden");
+        els.editName.classList.remove("input-error");
+        els.editLinkedin.classList.remove("input-error");
+        els.editModalBackdrop.classList.remove("hidden");
+        els.editName.focus();
+      }
+
+      function closeEditModal() {
+        els.editModalBackdrop.classList.add("hidden");
+      }
+
+      async function handleEditSubmit(event) {
+        event.preventDefault();
+        els.editError.classList.add("hidden");
+        els.editName.classList.remove("input-error");
+        els.editLinkedin.classList.remove("input-error");
+
+        const name = els.editName.value.trim();
+        const role = els.editRole.value.trim();
+        const urlCheck = validateLinkedinUrl(els.editLinkedin.value);
+
+        if (!name) {
+          els.editName.classList.add("input-error");
+          els.editError.textContent = "Name cannot be empty.";
+          els.editError.classList.remove("hidden");
+          return;
+        }
+
+        if (!urlCheck.valid) {
+          els.editLinkedin.classList.add("input-error");
+          els.editError.textContent = urlCheck.error;
+          els.editError.classList.remove("hidden");
+          return;
+        }
+
+        const previousLinkedin = state.currentUser ? state.currentUser.linkedin : "";
+        const previousKey = state.currentUser ? state.currentUser.key : "";
+        const linkedin = urlCheck.url;
+        const newKey = normalizeLinkedinKey(linkedin);
+
+        els.saveEditBtn.disabled = true;
+        els.saveEditBtn.textContent = "Saving...";
+
+        try {
+          await saveMemberToBackend({ name, linkedin, role, previousLinkedin });
+
+          const updated = { name, linkedin, role, key: newKey };
+          state.currentUser = updated;
+          state.members = deduplicateMembers([
+            ...state.members.filter((m) => m.key !== previousKey && m.key !== newKey),
+            updated
+          ]);
+          persistUser();
+          persistMembersCache();
+          closeEditModal();
+          render();
+          showToast("Profile updated!");
+          fetchMembers({ silent: true });
+        } catch (err) {
+          els.editError.textContent = err && err.message ? err.message : "Could not save profile changes.";
+          els.editError.classList.remove("hidden");
+        } finally {
+          els.saveEditBtn.disabled = false;
+          els.saveEditBtn.textContent = "Save Changes";
+        }
+      }
+
+      function handleSignOut() {
+        state.currentUser = null;
+        persistUser();
+        closeEditModal();
+        els.registerForm.reset();
+        els.regError.classList.add("hidden");
+        render();
+        showToast("Signed out on this device");
+      }
+
+      async function handleCopyLink() {
+        const shareUrl = window.location.href.split("#")[0];
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(shareUrl);
+          } else {
+            const temp = document.createElement("textarea");
+            temp.value = shareUrl;
+            temp.style.position = "fixed";
+            temp.style.opacity = "0";
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand("copy");
+            document.body.removeChild(temp);
+          }
+          showToast("Link copied to clipboard!");
+        } catch {
+          showToast("Copy failed — copy the URL from your address bar.");
+        }
+      }
+
+      function handleShareWhatsApp() {
+        const shareUrl = window.location.href.split("#")[0];
+        const text = `Hey everyone! Add your LinkedIn profile to our Cohort Connect directory so we can all connect easily:\n${shareUrl}`;
+        const waUrl = `https://wa.me/?text=${encodeURIComponent(text)}`;
+        window.open(waUrl, "_blank", "noopener,noreferrer");
+      }
+
+      // ---------- Wire Events & Bootstrap ----------
+
+      els.registerForm.addEventListener("submit", handleRegisterSubmit);
+      els.memberList.addEventListener("click", handleMemberListClick);
+
+      els.searchInput.addEventListener("input", () => {
+        state.search = els.searchInput.value;
+        els.searchClearBtn.classList.toggle("hidden", state.search.length === 0);
+        render();
+      });
+
+      els.searchClearBtn.addEventListener("click", () => {
+        state.search = "";
+        els.searchInput.value = "";
+        els.searchClearBtn.classList.add("hidden");
+        els.searchInput.focus();
+        render();
+      });
+
+      els.filterAllBtn.addEventListener("click", () => {
+        state.filter = "all";
+        render();
+      });
+
+      els.filterPendingBtn.addEventListener("click", () => {
+        state.filter = "pending";
+        render();
+      });
+
+      els.refreshBtn.addEventListener("click", () => fetchMembers());
+      els.copyLinkBtn.addEventListener("click", handleCopyLink);
+      els.shareWhatsAppBtn.addEventListener("click", handleShareWhatsApp);
+
+      els.editProfileBtn.addEventListener("click", openEditModal);
+      els.closeModalBtn.addEventListener("click", closeEditModal);
+      els.cancelEditBtn.addEventListener("click", closeEditModal);
+      els.editForm.addEventListener("submit", handleEditSubmit);
+      els.signOutBtn.addEventListener("click", handleSignOut);
+
+      els.editModalBackdrop.addEventListener("click", (e) => {
+        if (e.target === els.editModalBackdrop) closeEditModal();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !els.editModalBackdrop.classList.contains("hidden")) {
+          closeEditModal();
+        }
+      });
+
+      // Initialize
+      loadLocalState();
+      render();
+      fetchMembers({ silent: !state.currentUser });
+    })();
+  </script>
+</body>
+</html>
